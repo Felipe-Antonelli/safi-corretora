@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Car, Globe, Mail, MapPin, Star } from "lucide-react";
+import { ArrowRight, Car, Globe, KeyRound, Mail, MapPin, Star } from "lucide-react";
 import { site, linkWhatsApp } from "@/data/site";
 
 // Nesta página o WhatsApp usado é o (41) 99967-1180 (2º número em /data/site.ts)
@@ -32,6 +32,7 @@ const botoes = [
   },
   { rotulo: "Solicite uma cotação em nosso site", href: "/", icone: <Globe className="h-6 w-6" aria-hidden="true" /> },
   { rotulo: "Conheça nossos seguros", href: "/seguros", icone: <Car className="h-6 w-6" aria-hidden="true" /> },
+  { rotulo: "Consórcio", href: "/consorcios", icone: <KeyRound className="h-6 w-6" aria-hidden="true" /> },
   {
     rotulo: "Solicite uma cotação por e-mail",
     href: `mailto:${site.email}?subject=${encodeURIComponent("Cotação de seguro")}`,
