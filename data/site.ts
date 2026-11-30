@@ -18,7 +18,7 @@ export const site = {
    * URL pública do site (usada no sitemap, Open Graph e JSON-LD).
    * Na Vercel, defina a variável NEXT_PUBLIC_SITE_URL com o domínio final.
    */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.safiseguros.com.br",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://saficorretoradeseguros.com.br",
 
   // Os dois WhatsApp da SAFI. O primeiro é o principal (botão flutuante).
   whatsapps: [

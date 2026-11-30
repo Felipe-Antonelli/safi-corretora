@@ -53,7 +53,7 @@ Há também o botão "Prefere pelo WhatsApp?", que abre o wa.me com mensagem pro
 ## Deploy na Vercel
 1. Importe o repositório na Vercel.
 2. Em **Root Directory**, escolha `safi-corretora`.
-3. Defina a variável `NEXT_PUBLIC_SITE_URL` com o domínio final (ex.: `https://www.safiseguros.com.br`).
+3. Defina a variável `NEXT_PUBLIC_SITE_URL` com o domínio final (ex.: `https://saficorretoradeseguros.com.br`).
 
 ## Notas de acessibilidade
 Os botões laranja usam texto azul-marinho (contraste ~5,9:1); branco sobre `#F87012`
