@@ -6,6 +6,35 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    /* Barra de rolagem personalizada (Firefox) */
+    scrollbar-width: thin;
+    scrollbar-color: theme("colors.safi.orange") theme("colors.safi.navyDeep");
+  }
+
+  /* Barra de rolagem personalizada (Chrome, Edge, Safari):
+     trilho azul-marinho e "polegar" laranja arredondado.
+     O @supports desliga o scrollbar-color nesses navegadores,
+     senão ele sobrescreveria o estilo abaixo. */
+  @supports selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: theme("colors.safi.navyDeep");
+  }
+  ::-webkit-scrollbar-thumb {
+    background: theme("colors.safi.orange");
+    border-radius: 9999px;
+    border: 2px solid theme("colors.safi.navyDeep");
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: theme("colors.safi.orangeHover");
   }
 
   /* Compensa o header fixo ao navegar por âncoras (#cotacao etc.) */
