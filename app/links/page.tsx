@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Car, Globe, KeyRound, Mail, MapPin, Star } from "lucide-react";
 import { site, linkWhatsApp } from "@/data/site";
+
+// Nesta página o WhatsApp usado é o (41) 99967-1180 (2º número em /data/site.ts)
+const WHATS_LINKS = 1;
 import { EscudoSafi } from "@/components/EscudoSafi";
 import { InstagramIcon, WhatsAppIcon } from "@/components/icons/Brand";
 
@@ -22,12 +25,12 @@ export const metadata: Metadata = {
 const botoes = [
   {
     rotulo: "Solicite uma cotação pelo WhatsApp",
-    href: linkWhatsApp("Olá, SAFI! Vim pelo Instagram e gostaria de fazer uma cotação."),
+    href: linkWhatsApp("Olá, SAFI! Vim pelo Instagram e gostaria de fazer uma cotação.", WHATS_LINKS),
     icone: <WhatsAppIcon className="h-6 w-6" />,
     externo: true,
     destaque: true,
   },
-  { rotulo: "Solicite uma cotação em nosso site", href: "/contato#cotacao", icone: <Globe className="h-6 w-6" aria-hidden="true" /> },
+  { rotulo: "Solicite uma cotação em nosso site", href: "/", icone: <Globe className="h-6 w-6" aria-hidden="true" /> },
   { rotulo: "Conheça nossos seguros", href: "/seguros", icone: <Car className="h-6 w-6" aria-hidden="true" /> },
   { rotulo: "Consórcio sem juros", href: "/consorcios", icone: <KeyRound className="h-6 w-6" aria-hidden="true" /> },
   {
@@ -46,7 +49,7 @@ const botoes = [
 const redes = [
   { rotulo: "Site da SAFI", href: "/", icone: <Globe className="h-6 w-6" aria-hidden="true" /> },
   { rotulo: `Instagram ${site.instagram.usuario}`, href: site.instagram.url, icone: <InstagramIcon className="h-6 w-6" />, externo: true },
-  { rotulo: "WhatsApp", href: linkWhatsApp("Olá, SAFI! Vim pelo Instagram."), icone: <WhatsAppIcon className="h-6 w-6" />, externo: true },
+  { rotulo: "WhatsApp", href: linkWhatsApp("Olá, SAFI! Vim pelo Instagram.", WHATS_LINKS), icone: <WhatsAppIcon className="h-6 w-6" />, externo: true },
   { rotulo: "E-mail", href: `mailto:${site.email}`, icone: <Mail className="h-6 w-6" aria-hidden="true" /> },
 ];
 
