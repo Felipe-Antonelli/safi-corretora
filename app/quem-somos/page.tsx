@@ -43,8 +43,8 @@ export default function QuemSomosPage() {
       <section className="secao bg-safi-gray" aria-label="Missão, visão e valores">
         <ul className="container-safi grid gap-6 md:grid-cols-3">
           {pilares.map((p) => (
-            <li key={p.titulo} className="rounded-xl bg-white p-7 shadow-card">
-              <p.icone className="h-9 w-9 text-safi-orange" aria-hidden="true" strokeWidth={1.75} />
+            <li key={p.titulo} className="card-hover group rounded-xl bg-white p-7 shadow-card">
+              <p.icone className="h-9 w-9 text-safi-orange transition-transform duration-300 motion-safe:group-hover:scale-110" aria-hidden="true" strokeWidth={1.75} />
               <h2 className="mt-4 font-display text-xl font-bold text-safi-navy">{p.titulo}</h2>
               <p className="mt-2 leading-relaxed text-safi-muted">{p.texto}</p>
             </li>

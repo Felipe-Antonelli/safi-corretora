@@ -40,8 +40,8 @@ export function WhyUs() {
           {diferenciais.map((d, i) => (
             <li key={d.titulo}>
               <Reveal delay={i * 0.08} className="h-full">
-                <div className="h-full rounded-xl bg-safi-gray p-6 text-center sm:text-left">
-                  <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-safi-navy text-safi-orange sm:mx-0">
+                <div className="card-hover group h-full rounded-xl bg-safi-gray p-6 text-center hover:bg-white sm:text-left">
+                  <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-safi-navy text-safi-orange transition-colors duration-300 group-hover:bg-safi-orange group-hover:text-safi-navy sm:mx-0">
                     <d.icone className="h-7 w-7" aria-hidden="true" strokeWidth={1.75} />
                   </span>
                   <h3 className="mt-5 font-display text-lg font-bold text-safi-navy">{d.titulo}</h3>

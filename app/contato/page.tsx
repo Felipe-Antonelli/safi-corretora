@@ -27,7 +27,7 @@ export default function ContatoPage() {
               <li key={c.valor}>
                 <a href={c.href} {...(c.externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   aria-label={`${c.rotulo}: ${c.valor}`}
-                  className="flex h-full items-center gap-4 rounded-xl border border-slate-200 p-5 shadow-card transition hover:border-safi-orange">
+                  className="flex h-full items-center gap-4 rounded-xl border border-slate-200 p-5 shadow-card card-hover hover:border-x-safi-orange hover:border-b-safi-orange">
                   <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-safi-orangeLight text-safi-orange">{c.icone}</span>
                   <span className="min-w-0">
                     <span className="block text-sm text-safi-muted">{c.rotulo}</span>

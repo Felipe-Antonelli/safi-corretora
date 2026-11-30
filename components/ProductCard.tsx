@@ -21,7 +21,7 @@ export function ProductCard({
 }) {
   return (
     <article className="group relative flex h-full flex-col rounded-xl border border-slate-200 border-t-4 border-t-transparent bg-white p-6 shadow-card transition-all duration-300 hover:border-t-safi-orange hover:shadow-soft motion-safe:hover:-translate-y-1.5 sm:p-7">
-      <span className="grid h-14 w-14 place-items-center rounded-xl bg-safi-orangeLight text-safi-orange">
+      <span className="grid h-14 w-14 place-items-center rounded-xl bg-safi-orangeLight text-safi-orange transition-colors duration-300 group-hover:bg-safi-orange group-hover:text-safi-navy">
         <ProductIcon nome={icone} className="h-7 w-7" />
       </span>
       <h3 className="mt-5 font-display text-xl font-bold text-safi-navy">

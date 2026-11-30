@@ -26,7 +26,7 @@ export function ProductDetail({
       </nav>
       <section className="secao bg-white">
         <div className="container-safi grid gap-8 lg:grid-cols-3">
-          <div className="rounded-xl bg-safi-gray p-6 sm:p-8 lg:col-span-2">
+          <div className="card-hover rounded-xl bg-safi-gray p-6 sm:p-8 lg:col-span-2">
             <h2 className="font-display text-fluid-h3 font-bold text-safi-navy">{listaTitulo}</h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {lista.map((item) => (
@@ -39,7 +39,7 @@ export function ProductDetail({
               ))}
             </ul>
           </div>
-          <div className="rounded-xl border border-slate-200 p-6 sm:p-8">
+          <div className="card-hover rounded-xl border border-slate-200 p-6 sm:p-8">
             <h2 className="font-display text-fluid-h3 font-bold text-safi-navy">Para quem é indicado</h2>
             <ul className="mt-6 space-y-3">
               {indicadoPara.map((item) => (
@@ -50,7 +50,7 @@ export function ProductDetail({
               ))}
             </ul>
           </div>
-          <div className="rounded-xl border border-slate-200 p-6 sm:p-8 lg:col-span-3">
+          <div className="card-hover rounded-xl border border-slate-200 p-6 sm:p-8 lg:col-span-3">
             <h2 className="font-display text-fluid-h3 font-bold text-safi-navy">{parceirosTitulo}</h2>
             <ul className="mt-5 flex flex-wrap gap-2">
               {parceiros.map((p) => (

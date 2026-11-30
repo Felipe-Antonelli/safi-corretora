@@ -43,8 +43,8 @@ export function HowConsortiumWorks() {
           {passos.map((p, i) => (
             <li key={p.titulo}>
               <Reveal delay={i * 0.08} className="h-full">
-                <div className="relative h-full rounded-xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm">
-                  <span className="absolute right-5 top-4 font-display text-4xl font-extrabold text-white/10" aria-hidden="true">
+                <div className="card-hover group relative h-full rounded-xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm hover:bg-white/[0.08]">
+                  <span className="absolute right-5 top-4 font-display text-4xl font-extrabold text-white/10 transition-colors duration-300 group-hover:text-safi-orange/40" aria-hidden="true">
                     0{i + 1}
                   </span>
                   <span className="grid h-12 w-12 place-items-center rounded-xl bg-safi-orange text-safi-navy">

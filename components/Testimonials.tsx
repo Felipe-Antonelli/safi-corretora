@@ -118,7 +118,7 @@ export function Testimonials() {
               aria-label={`${i + 1} de ${depoimentos.length}`}
               className="w-full shrink-0 snap-start sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]"
             >
-              <figure className="flex h-full flex-col rounded-xl border border-slate-200 bg-safi-gray p-6 sm:p-7">
+              <figure className="card-hover flex h-full flex-col rounded-xl border border-slate-200 bg-safi-gray p-6 hover:bg-white sm:p-7">
                 <Quote className="h-8 w-8 text-safi-orange" aria-hidden="true" />
                 <div className="mt-3 flex gap-0.5 text-safi-orange" role="img" aria-label="Avaliação: 5 de 5 estrelas">
                   {Array.from({ length: 5 }).map((_, j) => (

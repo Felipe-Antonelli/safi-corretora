@@ -44,6 +44,11 @@
 }
 
 @layer components {
+  /* Hover padrão dos cards: sobe levemente, ganha sombra e borda superior laranja */
+  .card-hover {
+    @apply border-t-4 border-t-transparent transition-all duration-300 hover:border-t-safi-orange hover:shadow-soft motion-safe:hover:-translate-y-1.5;
+  }
+
   /* Container centralizado com largura máxima de 1280px */
   .container-safi {
     @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8;
