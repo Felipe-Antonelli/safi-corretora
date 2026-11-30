@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { BackToTop } from "@/components/BackToTop";
+import { SiteChrome } from "@/components/SiteChrome";
 
 // Fontes auto-hospedadas pelo next/font (nenhuma requisição externa no navegador)
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -52,14 +53,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={`${inter.variable} ${montserrat.variable}`}>
       <body>
-        <a href="#conteudo" className="sr-only z-[60] rounded-xl bg-safi-orange px-4 py-3 font-bold text-safi-navy focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
-          Pular para o conteúdo
-        </a>
-        <Header />
-        <main id="conteudo" tabIndex={-1} className="outline-none">{children}</main>
-        <Footer />
-        <WhatsAppButton />
-        <BackToTop />
+        <SiteChrome
+          header={<Header />}
+          footer={<Footer />}
+          flutuantes={
+            <>
+              <WhatsAppButton />
+              <BackToTop />
+            </>
+          }
+        >
+          {children}
+        </SiteChrome>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>
