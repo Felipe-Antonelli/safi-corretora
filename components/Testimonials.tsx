@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 import { site } from "@/data/site";
@@ -8,8 +9,15 @@ import { site } from "@/data/site";
  * Depoimentos em carrossel (scroll-snap + botões).
  * Textos copiados das avaliações públicas da SAFI no Google
  * (perfil "Safi Corretora de Seguro"). Para atualizar, edite a lista abaixo.
+ *
+ * FOTOS: cada depoimento aceita o campo opcional `foto`, por exemplo
+ *   { nome: "Lucas C.", foto: "/avaliacoes/lucas.jpg", texto: "..." }
+ * com o arquivo salvo em /public/avaliacoes/. Sem foto, aparece um
+ * círculo colorido com a inicial do nome (igual ao Google).
  */
-const depoimentos = [
+type Depoimento = { nome: string; texto: string; foto?: string };
+
+const depoimentos: Depoimento[] = [
   {
     nome: "Vânia S.",
     texto:
@@ -23,6 +31,27 @@ const depoimentos = [
   { nome: "Edinei D.", texto: "Ótima corretora, bem prestativa, atenciosa." },
   { nome: "Guilherme D.", texto: "Ótimo atendimento." },
 ];
+
+/** Cores dos avatares sem foto (todas com contraste bom para letra branca). */
+const coresAvatar = ["#1967D2", "#B3261E", "#137333", "#8430CE", "#B06000", "#00796B", "#C2185B", "#3949AB"];
+
+/** Foto da pessoa ou, se não houver, a inicial do nome num círculo colorido. */
+function Avatar({ nome, foto }: { nome: string; foto?: string }) {
+  if (foto) {
+    return <Image src={foto} alt="" width={48} height={48} sizes="48px" className="h-12 w-12 shrink-0 rounded-full object-cover" />;
+  }
+  // A cor é sempre a mesma para o mesmo nome
+  const indice = [...nome].reduce((soma, letra) => soma + letra.charCodeAt(0), 0) % coresAvatar.length;
+  return (
+    <span
+      aria-hidden="true"
+      style={{ backgroundColor: coresAvatar[indice] }}
+      className="grid h-12 w-12 shrink-0 place-items-center rounded-full font-display text-lg font-bold text-white"
+    >
+      {nome.charAt(0).toUpperCase()}
+    </span>
+  );
+}
 
 /** "G" colorido do Google (ícone simples, só para indicar a origem das avaliações). */
 function GoogleG({ className }: { className?: string }) {
@@ -110,7 +139,7 @@ export function Testimonials() {
         <ul
           ref={trilhoRef}
           aria-label="Depoimentos de clientes"
-          className="sem-scrollbar mt-10 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4"
+          className="sem-scrollbar mt-8 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 pt-2"
         >
           {depoimentos.map((d, i) => (
             <li
@@ -126,10 +155,13 @@ export function Testimonials() {
                   ))}
                 </div>
                 <blockquote className="mt-4 flex-1 leading-relaxed text-safi-navy">“{d.texto}”</blockquote>
-                <figcaption className="mt-6 border-t border-slate-200 pt-4">
-                  <span className="block font-display font-bold text-safi-navy">{d.nome}</span>
-                  <span className="inline-flex items-center gap-1.5 text-sm text-safi-muted">
-                    <GoogleG className="h-3.5 w-3.5" /> Avaliação no Google
+                <figcaption className="mt-6 flex items-center gap-3 border-t border-slate-200 pt-4">
+                  <Avatar nome={d.nome} foto={d.foto} />
+                  <span className="min-w-0">
+                    <span className="block font-display font-bold text-safi-navy">{d.nome}</span>
+                    <span className="inline-flex items-center gap-1.5 text-sm text-safi-muted">
+                      <GoogleG className="h-3.5 w-3.5" /> Avaliação no Google
+                    </span>
                   </span>
                 </figcaption>
               </figure>
