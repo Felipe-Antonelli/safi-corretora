@@ -20,8 +20,9 @@ export const site = {
    */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://saficorretoradeseguros.com.br",
 
-  // Os dois WhatsApp da SAFI. O primeiro é o principal (botão flutuante).
+  // WhatsApp da SAFI. O primeiro é o principal (botões de cotação, botão flutuante e página de links).
   whatsapps: [
+    { rotulo: "(41) 99671-4691", numero: "5541996714691" },
     { rotulo: "(41) 99954-4671", numero: "5541999544671" },
     { rotulo: "(41) 99967-1180", numero: "5541999671180" },
   ],

@@ -3,8 +3,8 @@ import Link from "next/link";
 import { ArrowRight, Car, Globe, KeyRound, Mail, MapPin, Star } from "lucide-react";
 import { site, linkWhatsApp } from "@/data/site";
 
-// Nesta página o WhatsApp usado é o (41) 99967-1180 (2º número em /data/site.ts)
-const WHATS_LINKS = 1;
+// Nesta página o WhatsApp usado é o número principal (1º da lista em /data/site.ts)
+const WHATS_LINKS = 0;
 import { EscudoSafi } from "@/components/EscudoSafi";
 import { InstagramIcon, WhatsAppIcon } from "@/components/icons/Brand";
 

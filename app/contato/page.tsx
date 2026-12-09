@@ -7,7 +7,7 @@ import { site, linkWhatsApp, mensagemPadraoWhatsApp } from "@/data/site";
 
 export const metadata = criarMetadata({
   titulo: "Contato",
-  descricao: "Fale com a SAFI pelo WhatsApp (41) 99967-1180 ou (41) 99954-4671, e-mail ou Instagram. Cotação gratuita.",
+  descricao: "Fale com a SAFI pelo WhatsApp (41) 99671-4691, e-mail ou Instagram. Cotação gratuita.",
   caminho: "/contato",
 });
 
