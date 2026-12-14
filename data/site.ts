@@ -61,7 +61,7 @@ export const site = {
    * NEXT_PUBLIC_GOOGLE_VERIFICATION, que têm prioridade sobre estes valores.
    */
   ferramentasGoogle: {
-    analyticsId: process.env.NEXT_PUBLIC_GA_ID ?? "",
+    analyticsId: process.env.NEXT_PUBLIC_GA_ID ?? "G-8K5WM3EV41",
     searchConsole: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION ?? "",
   },
 
