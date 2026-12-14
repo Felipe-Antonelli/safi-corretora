@@ -16,6 +16,8 @@ export default function PrivacidadePage() {
           <p>Nome, WhatsApp, e-mail e informações que você envia no formulário de cotação ou em nossos canais de atendimento.</p>
           <h2 className="font-display text-xl font-bold text-safi-navy">Para que usamos</h2>
           <p>Exclusivamente para elaborar cotações, entrar em contato com você e prestar o atendimento solicitado. Os dados podem ser compartilhados com seguradoras e administradoras apenas para a cotação.</p>
+          <h2 className="font-display text-xl font-bold text-safi-navy">Estatísticas de acesso</h2>
+          <p>Usamos o Google Analytics para entender, de forma agregada, quantas pessoas visitam o site, de onde vêm e quais páginas e botões usam. Essas informações não identificam você pelo nome e servem apenas para melhorar o site e o atendimento.</p>
           <h2 className="font-display text-xl font-bold text-safi-navy">Seus direitos</h2>
           <p>Você pode solicitar acesso, correção ou exclusão dos seus dados a qualquer momento pelo e-mail {site.email}.</p>
         </div>

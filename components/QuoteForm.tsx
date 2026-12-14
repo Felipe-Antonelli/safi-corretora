@@ -8,6 +8,7 @@ import { cotacaoSchema, formatarTelefone, type CotacaoDados } from "@/lib/cotaca
 import type { GrupoOpcoes } from "@/lib/produtos";
 import { linkWhatsApp } from "@/data/site";
 import { WhatsAppIcon } from "./icons/Brand";
+import { registrarEvento } from "./Analytics";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -47,6 +48,7 @@ export function QuoteForm({ grupos, produtoInicial = "" }: { grupos: GrupoOpcoes
       });
       if (!resp.ok) throw new Error("Falha no envio");
       setStatus("success");
+      registrarEvento("generate_lead", { produto: dados.produto });
       reset({ nome: "", whatsapp: "", email: "", produto: produtoInicial, mensagem: "", site: "" });
     } catch {
       setStatus("error");

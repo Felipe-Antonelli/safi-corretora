@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { BackToTop } from "@/components/BackToTop";
 import { SiteChrome } from "@/components/SiteChrome";
+import { Analytics } from "@/components/Analytics";
 
 // Fontes auto-hospedadas pelo next/font (nenhuma requisição externa no navegador)
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -25,6 +26,10 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: { card: "summary_large_image" },
+  // Verificação do Google Search Console (método "Tag HTML"), se preenchida em /data/site.ts
+  ...(site.ferramentasGoogle.searchConsole
+    ? { verification: { google: site.ferramentasGoogle.searchConsole } }
+    : {}),
 };
 
 export const viewport: Viewport = { themeColor: "#131D31" };
@@ -65,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           {children}
         </SiteChrome>
+        <Analytics id={site.ferramentasGoogle.analyticsId} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

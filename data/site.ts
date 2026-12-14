@@ -51,6 +51,20 @@ export const site = {
     totalAvaliacoes: 18,
   },
 
+  /**
+   * Ferramentas do Google. Deixe "" enquanto não tiver o código.
+   * - analyticsId: código do Google Analytics 4, começa com "G-"
+   *   (analytics.google.com → Administrador → Fluxos de dados).
+   * - searchConsole: só o código do método "Tag HTML" do Search Console
+   *   (o que vem em content="..."). Não precisa se a verificação for por DNS.
+   * Na Vercel também dá para usar as variáveis NEXT_PUBLIC_GA_ID e
+   * NEXT_PUBLIC_GOOGLE_VERIFICATION, que têm prioridade sobre estes valores.
+   */
+  ferramentasGoogle: {
+    analyticsId: process.env.NEXT_PUBLIC_GA_ID ?? "",
+    searchConsole: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION ?? "",
+  },
+
   // Números exibidos na faixa de estatísticas e no "Quem Somos"
   numeros: {
     clientes: 110,
