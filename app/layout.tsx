@@ -8,6 +8,8 @@ import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { BackToTop } from "@/components/BackToTop";
 import { SiteChrome } from "@/components/SiteChrome";
 import { Analytics } from "@/components/Analytics";
+// Web Analytics da Vercel (visitas e páginas mais vistas no painel da Vercel, sem cookies)
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 
 // Fontes auto-hospedadas pelo next/font (nenhuma requisição externa no navegador)
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -71,6 +73,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
         </SiteChrome>
         <Analytics id={site.ferramentasGoogle.analyticsId} />
+        <VercelAnalytics />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>
